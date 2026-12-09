@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#059669">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Class S1 Pocket Money</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --soft: #f1f5f9;
+    --soft-2: #f8fafc;
+    --text: #0f172a;
+    --text-2: #334155;
+    --muted: #64748b;
+    --muted-2: #94a3b8;
+    --border: #e2e8f0;
+    --border-light: #f1f5f9;
+    --emerald: #059669;
+    --emerald-dark: #047857;
+    --emerald-soft: #ecfdf5;
+    --emerald-border: #a7f3d0;
+    --teal: #0d9488;
+    --rose: #e11d48;
+    --rose-dark: #be123c;
+    --rose-soft: #fff1f2;
+    --rose-border: #fecdd3;
+    --amber: #b45309;
+    --amber-soft: #fef3c7;
+    --dark: #0f172a;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.03);
+    --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  body { padding-bottom: 88px; }
+
+  /* Header */
+  .app-header {
+    position: sticky; top: 0; z-index: 30;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .header-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .brand-badge {
+    width: 40px; height: 40px; border-radius: 12px;
+    background: var(--emerald); color: #fff;
+    font-weight: 800; font-size: 16px; letter-spacing: -0.02em;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(5, 150, 105, 0.28);
+  }
+  .brand-title { font-size: 17px; font-weight: 800; color: var(--text); margin: 0; line-height: 1.2; letter-spacing: -0.01em; }
+  .brand-sub { font-size: 12.5px; color: var(--muted); margin: 2px 0 0; font-weight: 500; }
+  .btn-header {
+    background: var(--emerald-soft); color: var(--emerald-dark);
+    border: 1px solid var(--emerald-border); border-radius: 999px;
+    padding: 8px 14px; font-size: 13px; font-weight: 700;
+    cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    transition: transform 0.1s ease, background 0.15s ease;
+  }
+  .btn-header:active { transform: scale(0.97); }
+
+  /* Container & Views */
+  .container { max-width: 680px; margin: 0 auto; padding: 14px 14px 20px; }
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* Dashboard Summary Grid */
+  .summary-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px;
+  }
+  .stat-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 18px; padding: 14px; box-shadow: var(--shadow-sm);
+  }
+  .stat-card.highlight {
+    background: var(--dark); color: #fff; border-color: var(--dark);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+  }
+  .stat-label {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.05em; color: var(--muted);
+  }
+  .stat-card.highlight .stat-label { color: #94a3b8; }
+  .stat-value { font-size: 22px; font-weight: 800; margin-top: 4px; letter-spacing: -0.02em; }
+  .stat-sub { font-size: 12px; color: var(--muted); margin-top: 2px; font-weight: 500; }
+  .stat-card.highlight .stat-sub { color: #cbd5e1; }
+  .split-row { display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; margin-top: 5px; color: var(--text-2); }
+  .split-row strong { font-weight: 800; color: var(--text); }
+
+  /* Search & Filter Pills */
+  .search-wrap { position: relative; margin-bottom: 12px; }
+  .search-input {
+    width: 100%; padding: 12px 14px 12px 42px;
+    border: 1px solid var(--border); border-radius: 16px;
+    background: var(--card); font-size: 15px; color: var(--text); outline: none;
+    box-shadow: var(--shadow-sm);
+  }
+  .search-input::placeholder { color: var(--muted-2); }
+  .search-input:focus { border-color: var(--emerald); box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12); }
+  .search-icon {
+    position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+    color: var(--muted-2); pointer-events: none;
+  }
+  .filter-bar {
+    display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px;
+    scrollbar-width: none;
+  }
+  .filter-bar::-webkit-scrollbar { display: none; }
+  .pill {
+    padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text-2); font-size: 13.5px; font-weight: 600;
+    cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    box-shadow: var(--shadow-sm);
+  }
+  .pill.active { background: var(--dark); color: #fff; border-color: var(--dark); }
+
+  /* Student Cards (Exact Old UI + Full Unwrapped Names) */
+  .student-list { display: flex; flex-direction: column; gap: 12px; }
+  .student-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 20px; padding: 15px 16px; box-shadow: var(--shadow-sm);
+  }
+  .student-top { cursor: pointer; padding-bottom: 12px; border-bottom: 1px solid var(--border-light); }
+  .student-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .sl-chip {
+    font-size: 11.5px; font-weight: 700; color: var(--muted);
+    background: var(--soft); padding: 2px 8px; border-radius: 7px;
+  }
+  .uid-chip { font-size: 12.5px; font-weight: 700; color: var(--teal); letter-spacing: 0.01em; }
+  .student-name {
+    font-size: 16px; font-weight: 800; color: var(--text);
+    white-space: normal; word-break: break-word; line-height: 1.35; letter-spacing: -0.01em;
+  }
+  .student-bottom {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding-top: 12px;
+  }
+  .bal-display { font-size: 20px; font-weight: 800; cursor: pointer; letter-spacing: -0.02em; }
+  .bal-pos { color: var(--emerald); }
+  .bal-neg { color: var(--rose); }
+  .bal-zero { color: var(--muted); }
+  .action-btns { display: flex; gap: 8px; }
+  .btn-add, .btn-deduct {
+    border: none; border-radius: 12px; padding: 9px 15px;
+    font-size: 13.5px; font-weight: 700; cursor: pointer;
+    transition: transform 0.1s ease;
+  }
+  .btn-add:active, .btn-deduct:active { transform: scale(0.96); }
+  .btn-add { background: var(--emerald-soft); color: var(--emerald-dark); }
+  .btn-deduct { background: var(--rose-soft); color: var(--rose-dark); }
+
+  /* Generic Cards & Forms */
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 20px; padding: 16px; margin-bottom: 12px;
+    box-shadow: var(--shadow-sm);
+  }
+  .card-title {
+    font-size: 15.5px; font-weight: 800; margin: 0 0 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    color: var(--text);
+  }
+  .field { margin-bottom: 14px; }
+  .field:last-child { margin-bottom: 0; }
+  .field label {
+    display: block; font-size: 12.5px; font-weight: 600;
+    color: var(--muted); margin-bottom: 6px;
+  }
+  .input, .select {
+    width: 100%; padding: 11px 13px; border: 1px solid var(--border);
+    border-radius: 13px; font-size: 15px; background: #fff; color: var(--text);
+    outline: none; font-family: inherit;
+  }
+  .input:focus, .select:focus { border-color: var(--emerald); box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1); }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 13px 16px; border-radius: 14px; border: 1px solid transparent;
+    font-size: 15px; font-weight: 700; cursor: pointer; width: 100%;
+    font-family: inherit; transition: transform 0.1s ease;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-emerald { background: var(--emerald); color: #fff; box-shadow: 0 3px 10px rgba(5, 150, 105, 0.25); }
+  .btn-rose { background: var(--rose); color: #fff; box-shadow: 0 3px 10px rgba(225, 29, 72, 0.24); }
+  .btn-dark { background: var(--dark); color: #fff; }
+  .btn-outline { background: #fff; color: var(--text); border-color: var(--border); }
+  .btn-soft-rose { background: var(--rose-soft); color: var(--rose-dark); }
+  .btn-sm { padding: 7px 12px; font-size: 12.5px; border-radius: 10px; width: auto; }
+
+  /* Segmented Control (Add Deposit / Deduct) */
+  .seg-group {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    background: var(--soft); padding: 4px; border-radius: 14px; margin-bottom: 16px;
+  }
+  .seg-btn {
+    border: none; background: transparent; padding: 11px 10px; border-radius: 11px;
+    font-size: 14px; font-weight: 700; color: var(--muted); cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .seg-btn.active.add { background: var(--emerald); color: #fff; box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25); }
+  .seg-btn.active.deduct { background: var(--rose); color: #fff; box-shadow: 0 2px 6px rgba(225, 29, 72, 0.25); }
+
+  /* Big Amount Input & Quick Chips (Exact Match to Screenshot) */
+  .amount-box {
+    width: 100%; padding: 14px 16px;
+    background: var(--soft-2); border: 1.5px solid var(--border);
+    border-radius: 16px; font-size: 28px; font-weight: 800; color: var(--text);
+    outline: none; font-family: inherit;
+  }
+  .amount-box::placeholder { color: var(--muted); }
+  .amount-box:focus { border-color: var(--emerald); background: #fff; }
+  .amount-box.deduct-focus:focus { border-color: var(--rose); }
+  .quick-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .quick-chip {
+    background: var(--soft); border: 1px solid var(--border);
+    color: var(--text); border-radius: 10px; padding: 7px 13px;
+    font-size: 13.5px; font-weight: 700; cursor: pointer;
+  }
+  .quick-chip:active { background: var(--border); }
+
+  /* Mode Buttons (Dark Cash / White GPay) */
+  .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .mode-btn {
+    padding: 12px; border-radius: 14px; font-size: 14.5px; font-weight: 700;
+    border: 1px solid var(--border); background: #fff; color: var(--text);
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  .mode-btn.active { background: var(--dark); color: #fff; border-color: var(--dark); }
+
+  /* Reason Chips Selector */
+  .reason-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+  .reason-opt {
+    padding: 9px 14px; border-radius: 12px; font-size: 13.5px; font-weight: 700;
+    border: 1px solid var(--border); background: #fff; color: var(--text-2);
+    cursor: pointer;
+  }
+  .reason-opt.active { background: var(--dark); color: #fff; border-color: var(--dark); }
+
+  /* Bulk Entry List */
+  .bulk-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 11px 0; border-bottom: 1px solid var(--border-light);
+  }
+  .bulk-row:last-child { border-bottom: none; }
+  .bulk-info { flex: 1; min-width: 0; }
+  .bulk-name { font-size: 15px; font-weight: 700; color: var(--text); white-space: normal; word-break: break-word; }
+  .bulk-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .bulk-input { width: 96px; text-align: right; font-weight: 700; flex-shrink: 0; }
+
+  /* Settlement */
+  .settle-row {
+    display: flex; align-items: flex-start; gap: 11px;
+    padding: 11px 0; border-bottom: 1px solid var(--border-light);
+  }
+  .settle-row:last-child { border-bottom: none; }
+  .settle-check { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--emerald); flex-shrink: 0; }
+  .settle-info { flex: 1; min-width: 0; }
+  .settle-name { font-size: 15px; font-weight: 700; white-space: normal; word-break: break-word; }
+  .settle-row.done .settle-name { text-decoration: line-through; color: var(--muted); }
+  .settle-amt { font-size: 16px; font-weight: 800; white-space: nowrap; }
+
+  /* Settings Reasons & Sync Pill */
+  .chip-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .reason-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--soft); border: 1px solid var(--border);
+    padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 600;
+  }
+  .reason-del {
+    border: none; background: transparent; color: var(--rose);
+    font-weight: 800; cursor: pointer; padding: 0 2px; font-size: 16px; line-height: 1;
+  }
+  .sync-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 999px;
+  }
+  .sync-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .sync-local { background: var(--soft); color: #475569; }
+  .sync-local .sync-dot { background: #94a3b8; }
+  .sync-ok { background: var(--emerald-soft); color: var(--emerald-dark); }
+  .sync-ok .sync-dot { background: var(--emerald); }
+  .sync-busy { background: var(--amber-soft); color: var(--amber); }
+  .sync-busy .sync-dot { background: var(--amber); }
+  .sync-err { background: var(--rose-soft); color: var(--rose-dark); }
+  .sync-err .sync-dot { background: var(--rose); }
+
+  .switch-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; }
+  .switch-row input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--emerald); }
+
+  /* Bottom Nav */
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+    background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border);
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    padding: 6px 4px env(safe-area-inset-bottom, 8px);
+  }
+  .nav-btn {
+    border: none; background: transparent; color: var(--muted);
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    padding: 6px 4px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    font-family: inherit;
+  }
+  .nav-btn.active { color: var(--emerald); }
+
+  /* Bottom Sheet Modals */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 50;
+    background: rgba(15, 23, 42, 0.52);
+    display: none; align-items: flex-end; justify-content: center;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-sheet {
+    background: var(--card); width: 100%; max-width: 600px;
+    border-radius: 26px 26px 0 0; padding: 20px 18px 26px;
+    max-height: 92vh; overflow-y: auto;
+    box-shadow: 0 -8px 30px rgba(15, 23, 42, 0.16);
+  }
+  .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+  .modal-sub { font-size: 12px; font-weight: 800; color: var(--teal); letter-spacing: 0.03em; text-transform: uppercase; }
+  .modal-title { font-size: 18px; font-weight: 800; margin: 3px 0 0; color: var(--text); word-break: break-word; line-height: 1.25; }
+  .btn-close {
+    width: 36px; height: 36px; border-radius: 50%; border: none;
+    background: var(--soft); color: var(--text-2); font-size: 20px; font-weight: 600;
+    cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  }
+
+  /* Passbook Cards (Exact Match to Screenshot) */
+  .pb-bal-card {
+    background: var(--soft-2); border: 1px solid var(--border);
+    border-radius: 16px; padding: 14px 16px; margin-bottom: 10px;
+  }
+  .pb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .pb-box {
+    background: var(--soft-2); border: 1px solid var(--border);
+    border-radius: 16px; padding: 12px 14px;
+  }
+  .pb-box-label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .pb-box-val { font-size: 18px; font-weight: 800; margin-top: 4px; }
+  .tx-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 13px 14px; border: 1px solid var(--border); border-radius: 16px;
+    margin-bottom: 9px; background: #fff;
+  }
+  .tx-left { min-width: 0; }
+  .tx-title { font-size: 14.5px; font-weight: 700; }
+  .tx-sub { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+  .tx-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .tx-amt { font-size: 16px; font-weight: 800; }
+  .tx-del { border: none; background: transparent; color: #94a3b8; cursor: pointer; padding: 4px; }
+  .tx-del:hover { color: var(--rose); }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%);
+    background: var(--dark); color: #fff; padding: 11px 18px;
+    border-radius: 999px; font-size: 13.5px; font-weight: 600;
+    z-index: 100; display: none; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+    white-space: nowrap;
+  }
+  .toast.show { display: block; }
+  .muted-note { font-size: 12.5px; color: var(--muted); margin: 4px 0 0; }
+  .roster-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 9px 0; border-bottom: 1px solid var(--border-light);
+  }
+  .roster-row:last-child { border-bottom: none; }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-left">
+    <div class="brand-badge">S1</div>
+    <div>
+      <h1 class="brand-title">Class S1 Pocket Money</h1>
+      <p class="brand-sub" id="headerSub">18 Students • Active Month</p>
+    </div>
+  </div>
+  <button class="btn-header" onclick="switchTab('bulk')">+ Bulk Entry</button>
+</header>
+
+<main class="container">
+  <!-- DASHBOARD -->
+  <section id="view-dashboard" class="view active">
+    <div class="summary-grid">
+      <div class="stat-card highlight">
+        <div class="stat-label">Money in Hand</div>
+        <div class="stat-value" id="statInHand">₹0</div>
+        <div class="stat-sub">Net Balance</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">To Pay Back</div>
+        <div class="stat-value bal-pos" id="statToPay">₹0</div>
+        <div class="stat-sub" id="statToPayCount">0 students</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">To Collect</div>
+        <div class="stat-value bal-neg" id="statToCollect">₹0</div>
+        <div class="stat-sub" id="statToCollectCount">0 students</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Deposits</div>
+        <div class="split-row"><span>Cash</span><strong id="statCash">₹0</strong></div>
+        <div class="split-row"><span>GPay</span><strong id="statGpay">₹0</strong></div>
+      </div>
+    </div>
+
+    <div class="search-wrap">
+      <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" id="searchInput" class="search-input" placeholder="Search by Name, UID, or SL..." oninput="renderDashboard()">
+    </div>
+
+    <div class="filter-bar">
+      <button class="pill active" data-filter="all" onclick="setFilter('all', this)">All</button>
+      <button class="pill" data-filter="pos" onclick="setFilter('pos', this)">Positive (To Pay)</button>
+      <button class="pill" data-filter="neg" onclick="setFilter('neg', this)">Negative (To Collect)</button>
+      <button class="pill" data-filter="zero" onclick="setFilter('zero', this)">Zero</button>
+    </div>
+
+    <div id="studentList" class="student-list"></div>
+  </section>
+
+  <!-- BULK ENTRY -->
+  <section id="view-bulk" class="view">
+    <div class="card">
+      <div class="card-title">Bulk Entry</div>
+      <div class="seg-group">
+        <button class="seg-btn active deduct" id="bulkTypeDeduct" onclick="setBulkType('deduct')">− Deduct</button>
+        <button class="seg-btn add" id="bulkTypeAdd" onclick="setBulkType('add')">+ Add Deposit</button>
+      </div>
+      <div class="field" id="bulkReasonWrap">
+        <label>Deduction Reason</label>
+        <div class="reason-grid" id="bulkReasonChips"></div>
+      </div>
+      <div class="field" id="bulkModeWrap" style="display:none;">
+        <label>Payment Mode</label>
+        <div class="mode-grid">
+          <button class="mode-btn active" id="bulkModeCash" onclick="setBulkMode('Cash')">Cash</button>
+          <button class="mode-btn" id="bulkModeGpay" onclick="setBulkMode('GPay')">GPay</button>
+        </div>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label>Date</label>
+          <input type="date" id="bulkDate" class="input">
+        </div>
+        <div class="field">
+          <label>Note (Optional)</label>
+          <input type="text" id="bulkNote" class="input" placeholder="Details...">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Enter Amounts</span>
+        <span class="muted-note" id="bulkLiveTotal">Total: ₹0 (0 students)</span>
+      </div>
+      <div id="bulkStudentList"></div>
+      <div style="margin-top: 16px;">
+        <button class="btn btn-rose" id="bulkSaveBtn" onclick="saveBulkEntries()">Save All Deductions (−)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SETTLEMENT -->
+  <section id="view-settlement" class="view">
+    <div class="card">
+      <div class="card-title">Monthly Leave Settlement</div>
+      <p class="muted-note" style="margin-bottom:14px;">Tick students off as you hand over balances or collect dues.</p>
+      <div class="row-2">
+        <button class="btn btn-emerald" onclick="copyFullSummary()">WhatsApp Summary</button>
+        <button class="btn btn-dark" onclick="openCloseMonthModal()">Close Month</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>To Pay Back</span><span class="bal-pos" id="settlePayTotal">₹0</span></div>
+      <div id="settlePayList"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>To Collect</span><span class="bal-neg" id="settleCollectTotal">₹0</span></div>
+      <div id="settleCollectList"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>Zero Balance</span><span class="muted-note" id="settleZeroCount">0</span></div>
+      <div id="settleZeroList"></div>
+    </div>
+
+    <div class="card" id="archiveSection" style="display:none;">
+      <div class="card-title">Archived Months</div>
+      <div id="archiveList"></div>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="view-settings" class="view">
+    <div class="card">
+      <div class="card-title">
+        <span>Google Sheets Cloud Sync</span>
+        <span class="sync-pill sync-local" id="settingsSyncPill"><span class="sync-dot"></span><span id="settingsSyncText">Local Only</span></span>
+      </div>
+      <div class="field">
+        <label>Google Apps Script Web App URL (/exec)</label>
+        <input type="url" id="syncUrlInput" class="input" placeholder="https://script.google.com/macros/s/.../exec">
+      </div>
+      <div style="margin-bottom: 12px;">
+        <button class="btn btn-emerald" onclick="saveSyncUrl()">Save URL</button>
+      </div>
+      <div class="switch-row">
+        <div>
+          <div style="font-weight:700;font-size:14px;">Auto-Sync Changes</div>
+          <div class="muted-note">Automatically push entries when online</div>
+        </div>
+        <input type="checkbox" id="autoSyncToggle" onchange="toggleAutoSync()">
+      </div>
+      <div class="row-2" style="margin-top:12px;">
+        <button class="btn btn-outline" onclick="pushToCloud(false)">Push to Cloud</button>
+        <button class="btn btn-outline" onclick="pullFromCloud()">Pull from Cloud</button>
+      </div>
+      <p class="muted-note" id="lastSyncInfo" style="margin-top:10px;"></p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Deduction Reasons</span>
+        <button class="btn btn-outline btn-sm" onclick="resetReasons()">Reset Defaults</button>
+      </div>
+      <div class="chip-list" id="reasonChips"></div>
+      <div style="display:flex;gap:8px;">
+        <input type="text" id="newReasonInput" class="input" placeholder="Add new reason (e.g. Laundry)">
+        <button class="btn btn-emerald btn-sm" onclick="addReason()" style="padding:0 18px;">Add</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Data &amp; Backup</div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <button class="btn btn-outline" onclick="exportCSV()">Export CSV Ledger</button>
+        <div class="row-2">
+          <button class="btn btn-outline" onclick="exportJSON()">Export JSON</button>
+          <button class="btn btn-outline" onclick="document.getElementById('importFile').click()">Import JSON</button>
+          <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importJSON(event)">
+        </div>
+        <button class="btn btn-soft-rose" onclick="clearAllTransactions()">Clear All Transactions</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Class S1 Roster</div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;">
+        <div class="row-2">
+          <input type="number" id="newStudentSl" class="input" placeholder="SL No.">
+          <input type="text" id="newStudentUid" class="input" placeholder="UID">
+        </div>
+        <div style="display:flex;gap:8px;">
+          <input type="text" id="newStudentName" class="input" placeholder="Student Full Name">
+          <button class="btn btn-emerald btn-sm" onclick="addStudent()" style="padding:0 18px;">Add</button>
+        </div>
+      </div>
+      <div id="rosterList"></div>
+    </div>
+  </section>
+</main>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" id="nav-dashboard" onclick="switchTab('dashboard')">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    <span>Dashboard</span>
+  </button>
+  <button class="nav-btn" id="nav-bulk" onclick="switchTab('bulk')">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+    <span>Bulk Entry</span>
+  </button>
+  <button class="nav-btn" id="nav-settlement" onclick="switchTab('settlement')">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+    <span>Settlement</span>
+  </button>
+  <button class="nav-btn" id="nav-settings" onclick="switchTab('settings')">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    <span>Settings</span>
+  </button>
+</nav>
+
+<!-- TRANSACTION MODAL (EXACT OLD UI) -->
+<div class="modal-backdrop" id="txModal" onclick="if(event.target===this) closeModal('txModal')">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <div>
+        <div class="modal-sub" id="txModalSub"></div>
+        <h2 class="modal-title" id="txModalTitle"></h2>
+      </div>
+      <button class="btn-close" onclick="closeModal('txModal')">×</button>
+    </div>
+
+    <div class="seg-group">
+      <button class="seg-btn add" id="txTabAdd" onclick="setTxType('add')">+ Add Deposit</button>
+      <button class="seg-btn deduct" id="txTabDeduct" onclick="setTxType('deduct')">− Deduct</button>
+    </div>
+
+    <div class="field">
+      <label>Amount (₹)</label>
+      <input type="number" id="txAmount" class="amount-box" inputmode="decimal" placeholder="0">
+      <div class="quick-chips" id="txQuickChips"></div>
+    </div>
+
+    <div class="field" id="txModeWrap">
+      <label>Payment Mode</label>
+      <div class="mode-grid">
+        <button class="mode-btn active" id="modeCashBtn" onclick="setTxMode('Cash')">Cash</button>
+        <button class="mode-btn" id="modeGpayBtn" onclick="setTxMode('GPay')">GPay</button>
+      </div>
+    </div>
+
+    <div class="field" id="txReasonWrap" style="display:none;">
+      <label>Reason for Deduction</label>
+      <div class="reason-grid" id="txReasonChips"></div>
+    </div>
+
+    <div class="row-2" style="margin-bottom: 16px;">
+      <div class="field" style="margin-bottom:0;">
+        <label>Date</label>
+        <input type="date" id="txDate" class="input">
+      </div>
+      <div class="field" style="margin-bottom:0;">
+        <label>Note (Optional)</label>
+        <input type="text" id="txNote" class="input" placeholder="Details...">
+      </div>
+    </div>
+
+    <button class="btn btn-emerald" id="txSaveBtn" onclick="saveSingleTx()">Save Deposit (+)</button>
+  </div>
+</div>
+
+<!-- PASSBOOK MODAL (EXACT OLD UI) -->
+<div class="modal-backdrop" id="passbookModal" onclick="if(event.target===this) closeModal('passbookModal')">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <div>
+        <div class="modal-sub" id="pbMeta"></div>
+        <h2 class="modal-title" id="pbName"></h2>
+      </div>
+      <button class="btn-close" onclick="closeModal('passbookModal')">×</button>
+    </div>
+
+    <div class="pb-bal-card">
+      <div class="pb-box-label">Current Balance</div>
+      <div class="pb-box-val" id="pbBalance" style="font-size:26px;">₹0</div>
+    </div>
+
+    <div class="pb-grid">
+      <div class="pb-box">
+        <div class="pb-box-label">Cash Deposits</div>
+        <div class="pb-box-val bal-pos" id="pbCash">₹0</div>
+      </div>
+      <div class="pb-box">
+        <div class="pb-box-label">GPay Deposits</div>
+        <div class="pb-box-val bal-pos" id="pbGpay">₹0</div>
+      </div>
+      <div class="pb-box">
+        <div class="pb-box-label">Total Added</div>
+        <div class="pb-box-val bal-pos" id="pbAdded">₹0</div>
+      </div>
+      <div class="pb-box">
+        <div class="pb-box-label">Total Deducted</div>
+        <div class="pb-box-val bal-neg" id="pbDeducted">₹0</div>
+      </div>
+    </div>
+
+    <button class="btn btn-emerald" style="margin-bottom:16px;" onclick="copyStudentStatement()">Copy WhatsApp Statement</button>
+    <div id="pbTxList"></div>
+  </div>
+</div>
+
+<!-- CLOSE MONTH MODAL -->
+<div class="modal-backdrop" id="closeMonthModal" onclick="if(event.target===this) closeModal('closeMonthModal')">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <div>
+        <div class="modal-sub">Monthly Leave Reset</div>
+        <h2 class="modal-title">Close Current Month</h2>
+      </div>
+      <button class="btn-close" onclick="closeModal('closeMonthModal')">×</button>
+    </div>
+    <div class="field">
+      <label>Archive Label</label>
+      <input type="text" id="archiveLabel" class="input" placeholder="e.g. December 2026">
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-top:14px;">
+      <button class="btn btn-emerald" onclick="closeMonth(true)">Archive &amp; Carry Forward Unsettled</button>
+      <button class="btn btn-dark" onclick="closeMonth(false)">Archive &amp; Reset Everyone to ₹0</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = 'class_s1_pocket_money_fresh_v1';
+const SYNC_CFG_KEY = 'class_s1_sync_config_v1';
+
+const DEFAULT_REASONS = ['Store', 'Book Fee', 'Exam Fee', 'Other Fee', 'Other'];
+
+const DEFAULT_STUDENTS = [
+  { id: 's1_130255', sl: 1, uid: '130255', name: 'ABDULLA' },
+  { id: 's1_130256', sl: 2, uid: '130256', name: 'MOHAMMAD SIRAJUDHEEN TC' },
+  { id: 's1_130257', sl: 3, uid: '130257', name: 'MOHAMMADE SHAHABAS CA' },
+  { id: 's1_130259', sl: 4, uid: '130259', name: 'MUHAMMAD RUMAIS KT' },
+  { id: 's1_130260', sl: 5, uid: '130260', name: 'MUHAMMAD SHADHIL' },
+  { id: 's1_130261', sl: 6, uid: '130261', name: 'MUHAMMED SIYAN PT' },
+  { id: 's1_130262', sl: 7, uid: '130262', name: 'MUHAMMED CP' },
+  { id: 's1_130264', sl: 8, uid: '130264', name: 'MUHAMMED MUSTHAFA PP' },
+  { id: 's1_130265', sl: 9, uid: '130265', name: 'MUHAMMED NAFIL O' },
+  { id: 's1_130266', sl: 10, uid: '130266', name: 'MUHAMMED RIHAN CT' },
+  { id: 's1_130267', sl: 11, uid: '130267', name: 'MUHAMMED RISHAD VP' },
+  { id: 's1_130268', sl: 12, uid: '130268', name: 'MUHAMMED SAHL MP' },
+  { id: 's1_130269', sl: 13, uid: '130269', name: 'MUHAMMED SALIM M' },
+  { id: 's1_130270', sl: 14, uid: '130270', name: 'MUHAMMED SHAHABIN' },
+  { id: 's1_130271', sl: 15, uid: '130271', name: 'MUHAMMED SHAMSUDHEEN TP' },
+  { id: 's1_130272', sl: 16, uid: '130272', name: 'RAZI MUHAMMED TP' },
+  { id: 's1_130273', sl: 17, uid: '130273', name: 'SAYYID MUHAMMAD AJMAL SAEED K O' },
+  { id: 's1_130275', sl: 18, uid: '130275', name: 'ZAYAN O' }
+];
+
+let state = loadState();
+let syncCfg = loadSyncCfg();
+let currentFilter = 'all';
+let bulkType = 'deduct';
+let bulkMode = 'Cash';
+let bulkReason = state.reasons[0] || 'Store';
+let activeTxStudentId = null;
+let activeTxType = 'add';
+let activeTxMode = 'Cash';
+let activeTxReason = state.reasons[0] || 'Store';
+let activePassbookId = null;
+let syncTimer = null;
+
+function todayISO() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      return {
+        students: Array.isArray(parsed.students) && parsed.students.length ? parsed.students : JSON.parse(JSON.stringify(DEFAULT_STUDENTS)),
+        transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
+        reasons: Array.isArray(parsed.reasons) && parsed.reasons.length ? parsed.reasons : [...DEFAULT_REASONS],
+        settled: parsed.settled || {},
+        archives: Array.isArray(parsed.archives) ? parsed.archives : [],
+        updatedAt: parsed.updatedAt || new Date().toISOString()
+      };
+    }
+  } catch (e) {}
+  return {
+    students: JSON.parse(JSON.stringify(DEFAULT_STUDENTS)),
+    transactions: [],
+    reasons: [...DEFAULT_REASONS],
+    settled: {},
+    archives: [],
+    updatedAt: new Date().toISOString()
+  };
+}
+
+function loadSyncCfg() {
+  try {
+    const raw = localStorage.getItem(SYNC_CFG_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return { url: '', autoSync: true, pending: false, lastSynced: '' };
+}
+
+function saveSyncCfg() {
+  localStorage.setItem(SYNC_CFG_KEY, JSON.stringify(syncCfg));
+  updateSyncUI();
+}
+
+function saveState(triggerSync = true) {
+  state.updatedAt = new Date().toISOString();
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  if (triggerSync && syncCfg.url) {
+    syncCfg.pending = true;
+    saveSyncCfg();
+    if (syncCfg.autoSync) {
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(() => pushToCloud(true), 800);
+    }
+  }
+}
+
+function fmt(n) {
+  const abs = Math.abs(n).toLocaleString('en-IN');
+  return (n < 0 ? '−₹' : '₹') + abs;
+}
+
+function fmtSigned(n) {
+  const abs = Math.abs(n).toLocaleString('en-IN');
+  if (n > 0) return '+₹' + abs;
+  if (n < 0) return '−₹' + abs;
+  return '₹0';
+}
+
+function escapeHtml(str) {
+  return String(str || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function calcStudentStats(studentId) {
+  let cash = 0, gpay = 0, added = 0, deducted = 0;
+  const list = state.transactions.filter(t => t.studentId === studentId);
+  for (const t of list) {
+    const amt = Number(t.amount) || 0;
+    if (t.type === 'add') {
+      added += amt;
+      if (t.mode === 'GPay') gpay += amt;
+      else cash += amt;
+    } else {
+      deducted += amt;
+    }
+  }
+  return { cash, gpay, added, deducted, balance: added - deducted, txs: list };
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove('show'), 2400);
+}
+
+function switchTab(tab) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + tab).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('nav-' + tab).classList.add('active');
+  if (tab === 'dashboard') renderDashboard();
+  if (tab === 'bulk') renderBulk();
+  if (tab === 'settlement') renderSettlement();
+  if (tab === 'settings') renderSettings();
+  window.scrollTo(0, 0);
+}
+
+function setFilter(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll('.filter-bar .pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  renderDashboard();
+}
+
+function renderDashboard() {
+  document.getElementById('headerSub').textContent = state.students.length + ' Students • Active Month';
+  let inHand = 0, toPay = 0, toPayCount = 0, toCollect = 0, toCollectCount = 0, totalCash = 0, totalGpay = 0;
+
+  const enriched = state.students.slice().sort((a, b) => a.sl - b.sl).map(s => {
+    const st = calcStudentStats(s.id);
+    inHand += st.balance;
+    totalCash += st.cash;
+    totalGpay += st.gpay;
+    if (st.balance > 0) { toPay += st.balance; toPayCount++; }
+    else if (st.balance < 0) { toCollect += Math.abs(st.balance); toCollectCount++; }
+    return { ...s, stats: st };
+  });
+
+  document.getElementById('statInHand').textContent = fmt(inHand);
+  document.getElementById('statToPay').textContent = fmt(toPay);
+  document.getElementById('statToPayCount').textContent = toPayCount + (toPayCount === 1 ? ' student' : ' students');
+  document.getElementById('statToCollect').textContent = fmt(toCollect);
+  document.getElementById('statToCollectCount').textContent = toCollectCount + (toCollectCount === 1 ? ' student' : ' students');
+  document.getElementById('statCash').textContent = fmt(totalCash);
+  document.getElementById('statGpay').textContent = fmt(totalGpay);
+
+  const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+  const filtered = enriched.filter(s => {
+    if (currentFilter === 'pos' && s.stats.balance <= 0) return false;
+    if (currentFilter === 'neg' && s.stats.balance >= 0) return false;
+    if (currentFilter === 'zero' && s.stats.balance !== 0) return false;
+    if (!q) return true;
+    return s.name.toLowerCase().includes(q) || String(s.uid).toLowerCase().includes(q) || String(s.sl) === q;
+  });
+
+  const listEl = document.getElementById('studentList');
+  if (!filtered.length) {
+    listEl.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);">No matching students found.</div>';
+    return;
+  }
+
+  listEl.innerHTML = filtered.map(s => {
+    const cls = s.stats.balance > 0 ? 'bal-pos' : (s.stats.balance < 0 ? 'bal-neg' : 'bal-zero');
+    return `
+      <div class="student-card">
+        <div class="student-top" onclick="openPassbook('${s.id}')">
+          <div class="student-meta">
+            <span class="sl-chip">#${s.sl}</span>
+            <span class="uid-chip">UID ${escapeHtml(s.uid)}</span>
+          </div>
+          <div class="student-name">${escapeHtml(s.name)}</div>
+        </div>
+        <div class="student-bottom">
+          <div class="bal-display ${cls}" onclick="openPassbook('${s.id}')">${fmtSigned(s.stats.balance)}</div>
+          <div class="action-btns">
+            <button class="btn-add" onclick="openTxModal('${s.id}','add')">+ Add</button>
+            <button class="btn-deduct" onclick="openTxModal('${s.id}','deduct')">− Deduct</button>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+/* TRANSACTION MODAL (WITH IN-MODAL TOGGLE & QUICK CHIPS) */
+function openTxModal(studentId, type) {
+  const s = state.students.find(x => x.id === studentId);
+  if (!s) return;
+  activeTxStudentId = studentId;
+  activeTxMode = 'Cash';
+  if (!state.reasons.includes(activeTxReason)) activeTxReason = state.reasons[0] || 'Store';
+  document.getElementById('txModalSub').textContent = `SL ${s.sl} • UID ${s.uid}`;
+  document.getElementById('txModalTitle').textContent = s.name;
+  document.getElementById('txAmount').value = '';
+  document.getElementById('txDate').value = todayISO();
+  document.getElementById('txNote').value = '';
+  setTxMode('Cash');
+  setTxType(type);
+  openModal('txModal');
+  setTimeout(() => document.getElementById('txAmount').focus(), 120);
+}
+
+function setTxType(type) {
+  activeTxType = type;
+  document.getElementById('txTabAdd').classList.toggle('active', type === 'add');
+  document.getElementById('txTabDeduct').classList.toggle('active', type === 'deduct');
+  document.getElementById('txModeWrap').style.display = type === 'add' ? 'block' : 'none';
+  document.getElementById('txReasonWrap').style.display = type === 'deduct' ? 'block' : 'none';
+
+  const amtBox = document.getElementById('txAmount');
+  amtBox.classList.toggle('deduct-focus', type === 'deduct');
+
+  const chips = type === 'add' ? [50, 100, 200, 500] : [10, 20, 30, 50, 100];
+  document.getElementById('txQuickChips').innerHTML = chips.map(v =>
+    `<button type="button" class="quick-chip" onclick="setQuickAmount(${v})">₹${v}</button>`
+  ).join('');
+
+  if (type === 'deduct') renderTxReasonChips();
+
+  const btn = document.getElementById('txSaveBtn');
+  btn.className = 'btn ' + (type === 'add' ? 'btn-emerald' : 'btn-rose');
+  btn.textContent = type === 'add' ? 'Save Deposit (+)' : 'Save Deduction (−)';
+}
+
+function setQuickAmount(v) {
+  const inp = document.getElementById('txAmount');
+  inp.value = v;
+}
+
+function setTxMode(mode) {
+  activeTxMode = mode;
+  document.getElementById('modeCashBtn').classList.toggle('active', mode === 'Cash');
+  document.getElementById('modeGpayBtn').classList.toggle('active', mode === 'GPay');
+}
+
+function renderTxReasonChips() {
+  if (!state.reasons.includes(activeTxReason)) activeTxReason = state.reasons[0] || 'Store';
+  document.getElementById('txReasonChips').innerHTML = state.reasons.map(r =>
+    `<button type="button" class="reason-opt ${r === activeTxReason ? 'active' : ''}" onclick="selectTxReason('${escapeHtml(r).replace(/'/g, "\\'")}')">${escapeHtml(r)}</button>`
+  ).join('');
+}
+
+function selectTxReason(r) {
+  activeTxReason = r;
+  renderTxReasonChips();
+}
+
+function saveSingleTx() {
+  const amt = parseFloat(document.getElementById('txAmount').value);
+  if (!amt || amt <= 0) { showToast('Enter a valid amount'); return; }
+  const tx = {
+    id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    studentId: activeTxStudentId,
+    type: activeTxType,
+    amount: Math.round(amt * 100) / 100,
+    mode: activeTxType === 'add' ? activeTxMode : '',
+    reason: activeTxType === 'deduct' ? activeTxReason : '',
+    date: document.getElementById('txDate').value || todayISO(),
+    note: document.getElementById('txNote').value.trim(),
+    createdAt: new Date().toISOString()
+  };
+  state.transactions.push(tx);
+  saveState(true);
+  closeModal('txModal');
+  renderDashboard();
+  showToast(activeTxType === 'add' ? 'Deposit saved' : 'Deduction saved');
+}
+
+/* PASSBOOK */
+function openPassbook(studentId) {
+  const s = state.students.find(x => x.id === studentId);
+  if (!s) return;
+  activePassbookId = studentId;
+  const st = calcStudentStats(studentId);
+  document.getElementById('pbMeta').textContent = `SL ${s.sl} • UID ${s.uid}`;
+  document.getElementById('pbName').textContent = s.name;
+
+  const balEl = document.getElementById('pbBalance');
+  balEl.textContent = fmtSigned(st.balance);
+  balEl.className = 'pb-box-val ' + (st.balance > 0 ? 'bal-pos' : (st.balance < 0 ? 'bal-neg' : 'bal-zero'));
+
+  document.getElementById('pbCash').textContent = fmt(st.cash);
+  document.getElementById('pbGpay').textContent = fmt(st.gpay);
+  document.getElementById('pbAdded').textContent = fmt(st.added);
+  document.getElementById('pbDeducted').textContent = fmt(st.deducted);
+
+  let running = 0;
+  const withRun = st.txs.map(t => {
+    running += (t.type === 'add' ? Number(t.amount) : -Number(t.amount));
+    return { ...t, runBal: running };
+  }).reverse();
+
+  const listEl = document.getElementById('pbTxList');
+  if (!withRun.length) {
+    listEl.innerHTML = '<div style="text-align:center;color:var(--muted);padding:18px 0;">No transactions yet.</div>';
+  } else {
+    listEl.innerHTML = withRun.map(t => {
+      const label = t.type === 'add' ? (t.mode || 'Cash') : (t.reason || 'Deduction');
+      const cls = t.type === 'add' ? 'bal-pos' : 'bal-neg';
+      const sign = t.type === 'add' ? '+' : '−';
+      return `
+        <div class="tx-item">
+          <div class="tx-left">
+            <div class="tx-title ${cls}">${escapeHtml(label)} <span style="color:var(--muted);font-weight:500;font-size:12.5px;margin-left:4px;">${escapeHtml(t.date)}</span></div>
+            <div class="tx-sub">${t.note ? escapeHtml(t.note) + ' • ' : ''}Bal: ${fmtSigned(t.runBal)}</div>
+          </div>
+          <div class="tx-right">
+            <div class="tx-amt ${cls}">${sign}₹${Number(t.amount).toLocaleString('en-IN')}</div>
+            <button class="tx-del" title="Delete" onclick="deleteTx('${t.id}')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>
+            </button>
+          </div>
+        </div>`;
+    }).join('');
+  }
+  openModal('passbookModal');
+}
+
+function deleteTx(txId) {
+  if (!confirm('Delete this transaction?')) return;
+  state.transactions = state.transactions.filter(t => t.id !== txId);
+  saveState(true);
+  renderDashboard();
+  if (activePassbookId) openPassbook(activePassbookId);
+  showToast('Transaction deleted');
+}
+
+function copyStudentStatement() {
+  const s = state.students.find(x => x.id === activePassbookId);
+  if (!s) return;
+  const st = calcStudentStats(s.id);
+  let lines = [
+    `*Class S1 Pocket Money Statement*`,
+    `Name: ${s.name}`,
+    `SL: ${s.sl} | UID: ${s.uid}`,
+    `-------------------`,
+    `Cash Deposits: ${fmt(st.cash)}`,
+    `GPay Deposits: ${fmt(st.gpay)}`,
+    `Total Added: ${fmt(st.added)}`,
+    `Total Deducted: ${fmt(st.deducted)}`,
+    `*Current Balance: ${fmtSigned(st.balance)}*`
+  ];
+  if (st.txs.length) {
+    lines.push(`-------------------`);
+    lines.push(`*Transactions:*`);
+    st.txs.forEach(t => {
+      const tag = t.type === 'add' ? (t.mode || 'Cash') : (t.reason || 'Deduct');
+      const sign = t.type === 'add' ? '+' : '-';
+      lines.push(`${t.date} | ${tag}: ${sign}₹${t.amount}${t.note ? ' (' + t.note + ')' : ''}`);
+    });
+  }
+  copyText(lines.join('\n'), 'WhatsApp statement copied');
+}
+
+/* BULK ENTRY */
+function setBulkType(type) {
+  bulkType = type;
+  document.getElementById('bulkTypeDeduct').classList.toggle('active', type === 'deduct');
+  document.getElementById('bulkTypeAdd').classList.toggle('active', type === 'add');
+  document.getElementById('bulkReasonWrap').style.display = type === 'deduct' ? 'block' : 'none';
+  document.getElementById('bulkModeWrap').style.display = type === 'add' ? 'block' : 'none';
+  const btn = document.getElementById('bulkSaveBtn');
+  btn.className = 'btn ' + (type === 'add' ? 'btn-emerald' : 'btn-rose');
+  btn.textContent = type === 'add' ? 'Save All Deposits (+)' : 'Save All Deductions (−)';
+}
+
+function setBulkMode(mode) {
+  bulkMode = mode;
+  document.getElementById('bulkModeCash').classList.toggle('active', mode === 'Cash');
+  document.getElementById('bulkModeGpay').classList.toggle('active', mode === 'GPay');
+}
+
+function renderBulkReasonChips() {
+  if (!state.reasons.includes(bulkReason)) bulkReason = state.reasons[0] || 'Store';
+  document.getElementById('bulkReasonChips').innerHTML = state.reasons.map(r =>
+    `<button type="button" class="reason-opt ${r === bulkReason ? 'active' : ''}" onclick="selectBulkReason('${escapeHtml(r).replace(/'/g, "\\'")}')">${escapeHtml(r)}</button>`
+  ).join('');
+}
+
+function selectBulkReason(r) {
+  bulkReason = r;
+  renderBulkReasonChips();
+}
+
+function renderBulk() {
+  renderBulkReasonChips();
+  if (!document.getElementById('bulkDate').value) document.getElementById('bulkDate').value = todayISO();
+  const sorted = state.students.slice().sort((a, b) => a.sl - b.sl);
+  document.getElementById('bulkStudentList').innerHTML = sorted.map(s => {
+    const st = calcStudentStats(s.id);
+    return `
+      <div class="bulk-row">
+        <div class="bulk-info">
+          <div class="bulk-name">${escapeHtml(s.name)}</div>
+          <div class="bulk-meta">#${s.sl} • UID ${escapeHtml(s.uid)} • Bal: ${fmtSigned(st.balance)}</div>
+        </div>
+        <input type="number" inputmode="decimal" class="input bulk-input" data-sid="${s.id}" placeholder="0" oninput="updateBulkTotal()">
+      </div>`;
+  }).join('');
+  updateBulkTotal();
+}
+
+function updateBulkTotal() {
+  let sum = 0, count = 0;
+  document.querySelectorAll('.bulk-input').forEach(inp => {
+    const v = parseFloat(inp.value);
+    if (v > 0) { sum += v; count++; }
+  });
+  document.getElementById('bulkLiveTotal').textContent = `Total: ₹${sum.toLocaleString('en-IN')} (${count} students)`;
+}
+
+function saveBulkEntries() {
+  const date = document.getElementById('bulkDate').value || todayISO();
+  const note = document.getElementById('bulkNote').value.trim();
+  let addedCount = 0;
+  document.querySelectorAll('.bulk-input').forEach(inp => {
+    const v = parseFloat(inp.value);
+    if (v > 0) {
+      state.transactions.push({
+        id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        studentId: inp.dataset.sid,
+        type: bulkType,
+        amount: Math.round(v * 100) / 100,
+        mode: bulkType === 'add' ? bulkMode : '',
+        reason: bulkType === 'deduct' ? bulkReason : '',
+        date, note,
+        createdAt: new Date().toISOString()
+      });
+      addedCount++;
+    }
+  });
+  if (!addedCount) { showToast('Enter at least one amount'); return; }
+  saveState(true);
+  document.getElementById('bulkNote').value = '';
+  renderBulk();
+  showToast(`Saved ${addedCount} entries`);
+}
+
+/* SETTLEMENT */
+function renderSettlement() {
+  const sorted = state.students.slice().sort((a, b) => a.sl - b.sl).map(s => ({ ...s, stats: calcStudentStats(s.id) }));
+  const toPay = sorted.filter(s => s.stats.balance > 0);
+  const toCollect = sorted.filter(s => s.stats.balance < 0);
+  const zeros = sorted.filter(s => s.stats.balance === 0);
+
+  document.getElementById('settlePayTotal').textContent = fmt(toPay.reduce((a, s) => a + s.stats.balance, 0));
+  document.getElementById('settleCollectTotal').textContent = fmt(toCollect.reduce((a, s) => a + Math.abs(s.stats.balance), 0));
+  document.getElementById('settleZeroCount').textContent = zeros.length + ' students';
+
+  const renderGroup = (arr, isNeg) => {
+    if (!arr.length) return '<div class="muted-note">None</div>';
+    return arr.map(s => {
+      const checked = !!state.settled[s.id];
+      return `
+        <div class="settle-row ${checked ? 'done' : ''}">
+          <input type="checkbox" class="settle-check" ${checked ? 'checked' : ''} onchange="toggleSettled('${s.id}', this.checked)">
+          <div class="settle-info">
+            <div class="settle-name">${escapeHtml(s.name)}</div>
+            <div class="bulk-meta">#${s.sl} • UID ${escapeHtml(s.uid)}</div>
+          </div>
+          <div class="settle-amt ${isNeg ? 'bal-neg' : 'bal-pos'}">${fmt(Math.abs(s.stats.balance))}</div>
+        </div>`;
+    }).join('');
+  };
+
+  document.getElementById('settlePayList').innerHTML = renderGroup(toPay, false);
+  document.getElementById('settleCollectList').innerHTML = renderGroup(toCollect, true);
+  document.getElementById('settleZeroList').innerHTML = zeros.length
+    ? zeros.map(s => `<div class="bulk-row"><div class="bulk-info"><div class="bulk-name">${escapeHtml(s.name)}</div><div class="bulk-meta">#${s.sl} • UID ${escapeHtml(s.uid)}</div></div><span class="bal-zero" style="font-weight:700;">₹0</span></div>`).join('')
+    : '<div class="muted-note">None</div>';
+
+  const archSec = document.getElementById('archiveSection');
+  if (state.archives.length) {
+    archSec.style.display = 'block';
+    document.getElementById('archiveList').innerHTML = state.archives.slice().reverse().map(a => `
+      <div class="bulk-row">
+        <div class="bulk-info">
+          <div class="bulk-name">${escapeHtml(a.label)}</div>
+          <div class="bulk-meta">Closed ${escapeHtml(a.closedAt.slice(0, 10))} • ${a.txCount} entries • Net ${fmt(a.netBalance)}</div>
+        </div>
+      </div>`).join('');
+  } else {
+    archSec.style.display = 'none';
+  }
+}
+
+function toggleSettled(studentId, checked) {
+  if (checked) state.settled[studentId] = true;
+  else delete state.settled[studentId];
+  saveState(true);
+  renderSettlement();
+}
+
+function copyFullSummary() {
+  const sorted = state.students.slice().sort((a, b) => a.sl - b.sl).map(s => ({ ...s, stats: calcStudentStats(s.id) }));
+  const toPay = sorted.filter(s => s.stats.balance > 0);
+  const toCollect = sorted.filter(s => s.stats.balance < 0);
+  const paySum = toPay.reduce((a, s) => a + s.stats.balance, 0);
+  const colSum = toCollect.reduce((a, s) => a + Math.abs(s.stats.balance), 0);
+  let lines = ['*Class S1 Pocket Money Summary*', `Date: ${todayISO()}`, ''];
+  if (toPay.length) {
+    lines.push('*To Pay Back:*');
+    toPay.forEach(s => lines.push(`${s.sl}. ${s.name}: ${fmt(s.stats.balance)}`));
+    lines.push(`*Total to Pay: ${fmt(paySum)}*`, '');
+  }
+  if (toCollect.length) {
+    lines.push('*To Collect:*');
+    toCollect.forEach(s => lines.push(`${s.sl}. ${s.name}: ${fmt(Math.abs(s.stats.balance))}`));
+    lines.push(`*Total to Collect: ${fmt(colSum)}*`, '');
+  }
+  lines.push(`*Net Money in Hand: ${fmt(paySum - colSum)}*`);
+  copyText(lines.join('\n'), 'WhatsApp summary copied');
+}
+
+function openCloseMonthModal() {
+  const d = new Date();
+  document.getElementById('archiveLabel').value = d.toLocaleString('en-IN', { month: 'long', year: 'numeric' });
+  openModal('closeMonthModal');
+}
+
+function closeMonth(carryForward) {
+  const label = document.getElementById('archiveLabel').value.trim() || todayISO();
+  let net = 0;
+  const carryTxs = [];
+  state.students.forEach(s => {
+    const st = calcStudentStats(s.id);
+    net += st.balance;
+    if (carryForward && st.balance !== 0 && !state.settled[s.id]) {
+      carryTxs.push({
+        id: 'tx_cf_' + Date.now() + '_' + s.sl,
+        studentId: s.id,
+        type: st.balance > 0 ? 'add' : 'deduct',
+        amount: Math.abs(st.balance),
+        mode: st.balance > 0 ? 'Cash' : '',
+        reason: st.balance < 0 ? 'Other' : '',
+        date: todayISO(),
+        note: 'Carried forward from ' + label,
+        createdAt: new Date().toISOString()
+      });
+    }
+  });
+  state.archives.push({
+    label,
+    closedAt: new Date().toISOString(),
+    txCount: state.transactions.length,
+    netBalance: net,
+    transactions: state.transactions
+  });
+  state.transactions = carryTxs;
+  state.settled = {};
+  saveState(true);
+  closeModal('closeMonthModal');
+  renderSettlement();
+  showToast('Month closed & archived');
+}
+
+/* SETTINGS */
+function renderSettings() {
+  document.getElementById('syncUrlInput').value = syncCfg.url || '';
+  document.getElementById('autoSyncToggle').checked = !!syncCfg.autoSync;
+  updateSyncUI();
+
+  document.getElementById('reasonChips').innerHTML = state.reasons.map((r, i) => `
+    <span class="reason-chip">
+      ${escapeHtml(r)}
+      <button class="reason-del" onclick="deleteReason(${i})" title="Remove">×</button>
+    </span>`).join('');
+
+  const sorted = state.students.slice().sort((a, b) => a.sl - b.sl);
+  document.getElementById('rosterList').innerHTML = sorted.map(s => `
+    <div class="roster-row">
+      <div class="bulk-info">
+        <div class="bulk-name">${escapeHtml(s.name)}</div>
+        <div class="bulk-meta">SL ${s.sl} • UID ${escapeHtml(s.uid)}</div>
+      </div>
+      <button class="btn btn-soft-rose btn-sm" onclick="removeStudent('${s.id}')">Remove</button>
+    </div>`).join('');
+}
+
+function addReason() {
+  const inp = document.getElementById('newReasonInput');
+  const val = inp.value.trim();
+  if (!val) return;
+  if (state.reasons.some(r => r.toLowerCase() === val.toLowerCase())) {
+    showToast('Reason already exists'); return;
+  }
+  state.reasons.push(val);
+  inp.value = '';
+  saveState(true);
+  renderSettings();
+  showToast('Reason added');
+}
+
+function deleteReason(idx) {
+  if (state.reasons.length <= 1) { showToast('Keep at least one reason'); return; }
+  state.reasons.splice(idx, 1);
+  saveState(true);
+  renderSettings();
+}
+
+function resetReasons() {
+  state.reasons = [...DEFAULT_REASONS];
+  saveState(true);
+  renderSettings();
+  showToast('Reasons reset to defaults');
+}
+
+function addStudent() {
+  const sl = parseInt(document.getElementById('newStudentSl').value, 10) || (state.students.length + 1);
+  const uid = document.getElementById('newStudentUid').value.trim() || String(Date.now()).slice(-6);
+  const name = document.getElementById('newStudentName').value.trim().toUpperCase();
+  if (!name) { showToast('Enter student name'); return; }
+  state.students.push({ id: 's1_' + Date.now(), sl, uid, name });
+  document.getElementById('newStudentSl').value = '';
+  document.getElementById('newStudentUid').value = '';
+  document.getElementById('newStudentName').value = '';
+  saveState(true);
+  renderSettings();
+  showToast('Student added');
+}
+
+function removeStudent(id) {
+  if (!confirm('Remove this student and their transactions?')) return;
+  state.students = state.students.filter(s => s.id !== id);
+  state.transactions = state.transactions.filter(t => t.studentId !== id);
+  saveState(true);
+  renderSettings();
+  showToast('Student removed');
+}
+
+/* CLOUD SYNC */
+function updateSyncUI(statusOverride) {
+  const pill = document.getElementById('settingsSyncPill');
+  const txt = document.getElementById('settingsSyncText');
+  const info = document.getElementById('lastSyncInfo');
+  if (!pill) return;
+
+  let cls = 'sync-local', label = 'Local Only';
+  if (statusOverride === 'syncing') { cls = 'sync-busy'; label = 'Syncing...'; }
+  else if (statusOverride === 'error') { cls = 'sync-err'; label = 'Sync Failed'; }
+  else if (!syncCfg.url) { cls = 'sync-local'; label = 'Local Only'; }
+  else if (!navigator.onLine) { cls = 'sync-busy'; label = 'Offline'; }
+  else if (syncCfg.pending) { cls = 'sync-busy'; label = 'Pending Sync'; }
+  else { cls = 'sync-ok'; label = 'Synced'; }
+
+  pill.className = 'sync-pill ' + cls;
+  txt.textContent = label;
+  info.textContent = syncCfg.lastSynced ? ('Last synced: ' + new Date(syncCfg.lastSynced).toLocaleString('en-IN')) : '';
+}
+
+function saveSyncUrl() {
+  const url = document.getElementById('syncUrlInput').value.trim();
+  syncCfg.url = url;
+  syncCfg.pending = !!url;
+  saveSyncCfg();
+  showToast(url ? 'Sync URL saved' : 'Sync URL cleared');
+}
+
+function toggleAutoSync() {
+  syncCfg.autoSync = document.getElementById('autoSyncToggle').checked;
+  saveSyncCfg();
+}
+
+async function pushToCloud(silent) {
+  if (!syncCfg.url) { if (!silent) showToast('Paste your Apps Script URL first'); return; }
+  if (!navigator.onLine) { updateSyncUI(); if (!silent) showToast('You are offline'); return; }
+  updateSyncUI('syncing');
+  try {
+    const summaryRows = state.students.slice().sort((a, b) => a.sl - b.sl).map(s => {
+      const st = calcStudentStats(s.id);
+      return { sl: s.sl, uid: s.uid, name: s.name, cash: st.cash, gpay: st.gpay, added: st.added, deducted: st.deducted, balance: st.balance };
+    });
+    const res = await fetch(syncCfg.url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'push', summary: summaryRows, state })
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    syncCfg.pending = false;
+    syncCfg.lastSynced = new Date().toISOString();
+    saveSyncCfg();
+    if (!silent) showToast('Synced to Google Sheet');
+  } catch (e) {
+    updateSyncUI('error');
+    if (!silent) showToast('Sync failed — check URL & deployment access');
+  }
+}
+
+async function pullFromCloud() {
+  if (!syncCfg.url) { showToast('Paste your Apps Script URL first'); return; }
+  if (!navigator.onLine) { showToast('You are offline'); return; }
+  if (!confirm('Replace local data with the backup from Google Sheets?')) return;
+  updateSyncUI('syncing');
+  try {
+    const res = await fetch(syncCfg.url + (syncCfg.url.includes('?') ? '&' : '?') + 'action=pull');
+    const data = await res.json();
+    if (data && data.state && Array.isArray(data.state.students)) {
+      state = data.state;
+      saveState(false);
+      syncCfg.pending = false;
+      syncCfg.lastSynced = new Date().toISOString();
+      saveSyncCfg();
+      renderDashboard();
+      renderSettings();
+      showToast('Restored from Google Sheet');
+    } else {
+      updateSyncUI('error');
+      showToast('No backup found in Google Sheet yet');
+    }
+  } catch (e) {
+    updateSyncUI('error');
+    showToast('Pull failed — check URL');
+  }
+}
+
+/* EXPORT / IMPORT */
+function exportCSV() {
+  const headers = ['SL', 'UID', 'Student Name', 'Cash Deposits', 'GPay Deposits', 'Total Added', 'Total Deducted', 'Balance'];
+  const rows = state.students.slice().sort((a, b) => a.sl - b.sl).map(s => {
+    const st = calcStudentStats(s.id);
+    return [s.sl, s.uid, `"${s.name.replace(/"/g, '""')}"`, st.cash, st.gpay, st.added, st.deducted, st.balance].join(',');
+  });
+  downloadFile('class_s1_ledger_' + todayISO() + '.csv', [headers.join(','), ...rows].join('\n'), 'text/csv');
+  showToast('CSV downloaded');
+}
+
+function exportJSON() {
+  downloadFile('class_s1_backup_' + todayISO() + '.json', JSON.stringify(state, null, 2), 'application/json');
+  showToast('JSON backup downloaded');
+}
+
+function importJSON(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      if (!Array.isArray(parsed.students)) throw new Error('Invalid');
+      state = parsed;
+      saveState(true);
+      renderDashboard();
+      renderSettings();
+      showToast('Backup restored');
+    } catch (err) {
+      showToast('Invalid JSON backup file');
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+}
+
+function clearAllTransactions() {
+  if (!confirm('Clear ALL transactions and reset every student to ₹0?')) return;
+  state.transactions = [];
+  state.settled = {};
+  saveState(true);
+  renderDashboard();
+  showToast('All transactions cleared');
+}
+
+function downloadFile(name, content, mime) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([content], { type: mime }));
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+function copyText(text, okMsg) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => fallbackCopy(text, okMsg));
+  } else fallbackCopy(text, okMsg);
+}
+
+function fallbackCopy(text, okMsg) {
+  const ta = document.createElement('textarea');
+  ta.value = text; document.body.appendChild(ta); ta.select();
+  document.execCommand('copy'); document.body.removeChild(ta);
+  showToast(okMsg);
+}
+
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+window.addEventListener('online', () => {
+  updateSyncUI();
+  if (syncCfg.url && syncCfg.autoSync && syncCfg.pending) pushToCloud(true);
+});
+window.addEventListener('offline', () => updateSyncUI());
+
+renderDashboard();
+updateSyncUI();
+</script>
+</body>
+</html>
