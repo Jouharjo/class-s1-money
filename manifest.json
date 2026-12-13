@@ -1,0 +1,19 @@
+{
+  "name": "Class S1 Pocket Money",
+  "short_name": "Class S1",
+  "description": "Pocket money, store deductions, and monthly settlement ledger for Class S1.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8fafc",
+  "theme_color": "#059669",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20512%20512%27><rect%20width=%27512%27%20height=%27512%27%20rx=%27112%27%20fill=%27%23059669%27/><text%20x=%2750%%27%20y=%2754%%27%20dominant-baseline=%27middle%27%20text-anchor=%27middle%27%20fill=%27%23ffffff%27%20font-family=%27system-ui,-apple-system,sans-serif%27%20font-size=%27240%27%20font-weight=%27800%27>S1</text></svg>",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
